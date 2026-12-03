@@ -196,6 +196,59 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+const BASE_URL = "https://www.autistaprivatoindia.it";
+
+function formatSeoTitle(baseTitle: string, duration?: string): string {
+  const cleanTitle = baseTitle.trim();
+  const shortDurMatch = duration?.match(/^(\d+\s*Days?)/i);
+  const shortDur = shortDurMatch ? shortDurMatch[1].replace(/\s+/g, " ") : "";
+
+  const candidates = [
+    duration ? `${cleanTitle} (${duration})` : "",
+    shortDur ? `${cleanTitle} (${shortDur}) | India` : "",
+    shortDur ? `${cleanTitle} (${shortDur})` : "",
+    `${cleanTitle} | Private Driver India`,
+    `${cleanTitle} | India`,
+    cleanTitle,
+  ].filter(Boolean);
+
+  for (const c of candidates) {
+    if (c.length <= 58) return c;
+  }
+
+  // Word-boundary trim strictly <= 58 chars
+  const words = cleanTitle.split(/\s+/);
+  let out = "";
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w;
+    if (next.length > 58) break;
+    out = next;
+  }
+  return out || cleanTitle.slice(0, 58);
+}
+
+function formatSeoDescription(rawText: string, extraTail?: string): string {
+  let text = rawText.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
+  if (text.length < 120 && extraTail) {
+    text = `${text}. ${extraTail.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "")}`;
+  }
+  if (text.length < 120) {
+    text = `${text}. Book a private AC car with licensed English-speaking chauffeur, tolls & 24/7 support.`;
+  }
+  if (text.length <= 154) {
+    return text.endsWith(".") ? text : `${text}.`;
+  }
+  const words = text.split(/\s+/);
+  let out = "";
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w;
+    if (next.length > 153) break;
+    out = next;
+  }
+  out = out.replace(/[,;:\-–—]+$/, "").trim();
+  return out.endsWith(".") ? out : `${out}.`;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const clean = slug.replace(/\.html$/, "");
@@ -203,15 +256,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Check Tour
   const tour = TOURS.find((t) => t.slug === clean || t.slug === slug);
   if (tour) {
+    const seoTitle = formatSeoTitle(tour.title, tour.duration);
+    const seoDesc = formatSeoDescription(
+      tour.subtitle,
+      `Private ${tour.duration} AC car tour (${tour.route.slice(0, 4).join(", ")}) with licensed driver, fuel & tolls included`
+    );
+    const canonicalUrl = `${BASE_URL}/${tour.slug}`;
     return {
-      title: `${tour.title} (${tour.duration})`,
-      description: tour.subtitle,
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: `https://autistaprivatoindia.it/${tour.legacyUrl}`,
+        canonical: canonicalUrl,
       },
       openGraph: {
-        title: tour.title,
-        description: tour.subtitle,
+        title: seoTitle,
+        description: seoDesc,
+        url: canonicalUrl,
         images: [{ url: tour.image }],
       },
     };
@@ -220,15 +280,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Check Destination
   const dest = DESTINATIONS.find((d) => d.slug === clean || d.slug === slug);
   if (dest) {
+    const seoTitle = formatSeoTitle(`${dest.name} Private Driver Travel Guide`);
+    const seoDesc = formatSeoDescription(
+      `Complete ${dest.name} travel guide with private English-speaking chauffeur`,
+      `Visit top palaces, forts & local markets in a modern AC car with 24/7 concierge`
+    );
+    const canonicalUrl = `${BASE_URL}/${dest.slug}`;
     return {
-      title: `${dest.name} Travel Guide with Private Driver | Best Attractions & Tips`,
-      description: `Complete travel guide to ${dest.name}, Rajasthan with private chauffeur. Top monuments, recommended duration, and local road travel tips.`,
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: `https://autistaprivatoindia.it/${dest.legacyUrl}`,
+        canonical: canonicalUrl,
       },
       openGraph: {
-        title: `${dest.name} Travel Guide | Private Driver India`,
-        description: dest.tagline,
+        title: seoTitle,
+        description: seoDesc,
+        url: canonicalUrl,
         images: [{ url: dest.image }],
       },
     };
@@ -239,37 +306,41 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (blog) {
     const blogTitles: Record<string, { title: string; desc: string }> = {
       "hiring-private-driver-in-india-cost-guide": {
-        title: "How Much Does a Private Driver in India Cost? (2026 Complete Price Guide)",
-        desc: "Transparent guide to hiring a private car and driver in India for 2026. Daily rates for Sedans & Innova Crysta, all inclusions, highway tolls, and tips to avoid commission traps.",
+        title: "Private Driver in India Cost Guide (2026) | India",
+        desc: "Transparent 2026 guide to hiring a private car and driver in India: sedan & Innova Crysta fares, highway tolls, inclusions, and avoiding traps.",
       },
       "toyota-innova-crysta-rental-india-private-driver": {
-        title: "Toyota Innova Crysta Rental in India with Private Driver | Rates & Review",
-        desc: "Why the Toyota Innova Crysta is the gold standard for road travel in India: captain seats, AC performance, luggage space, suspension, and all-inclusive chauffeur fares.",
+        title: "Toyota Innova Crysta Rental with Driver | India",
+        desc: "Why Toyota Innova Crysta is the top car for India tours: captain seats, dual AC, suspension comfort, luggage room, and licensed private driver.",
       },
       "same-day-agra-mathura-vrindavan-tour-by-car": {
-        title: "Same Day Agra, Mathura & Vrindavan Tour by Car from Delhi",
-        desc: "Private same-day car excursion to the Taj Mahal at dawn, Agra Fort, and the sacred temples of Mathura & Vrindavan with personal chauffeur.",
+        title: "Same Day Agra, Mathura & Vrindavan Car Tour | India",
+        desc: "Private same-day car excursion from Delhi to the Taj Mahal at sunrise, Agra Fort, and sacred temples in Mathura & Vrindavan with chauffeur.",
       },
       "golden-triangle-ranthambore-rajasthan-heritage-tour-by-car": {
-        title: "12-Day Golden Triangle, Ranthambore Tiger Safari & Heritage Rajasthan Tour",
-        desc: "Comprehensive 12-day private car itinerary covering Delhi, Agra, Ranthambore National Park, Jaipur, and the royal heritage of Rajasthan.",
+        title: "12-Day Golden Triangle & Tiger Safari by Car | India",
+        desc: "12-day private car tour covering Delhi, Taj Mahal, Ranthambore tiger safaris, Jaipur, Jodhpur & Udaipur with an English-speaking chauffeur.",
       },
     };
 
     const info = blogTitles[clean] || {
-      title: blog.title,
-      desc: blog.excerpt,
+      title: formatSeoTitle(blog.metaTitle || blog.title),
+      desc: formatSeoDescription(blog.metaDesc || blog.excerpt),
     };
+    const seoTitle = formatSeoTitle(info.title);
+    const seoDesc = formatSeoDescription(info.desc);
+    const canonicalUrl = `${BASE_URL}/${blog.slug}`;
 
     return {
-      title: info.title,
-      description: info.desc,
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: `https://autistaprivatoindia.it/${blog.legacyUrl}`,
+        canonical: canonicalUrl,
       },
       openGraph: {
-        title: info.title,
-        description: info.desc,
+        title: seoTitle,
+        description: seoDesc,
+        url: canonicalUrl,
         images: [{ url: blog.image }],
       },
     };
@@ -277,64 +348,105 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   // Intercity Hub
   if (clean === "india-intercity-car-transfer-private-driver") {
+    const seoTitle = "Private Intercity Car Transfers India | Chauffeur";
+    const seoDesc =
+      "Book door-to-door private intercity car transfers across Delhi, Agra, Jaipur, Jodhpur & Udaipur with licensed English-speaking chauffeurs.";
     return {
-      title: "Private Intercity Car Transfers in India with Chauffeur | Fixed Rates",
-      description:
-        "Guaranteed fixed-rate private car transfers between Delhi, Agra, Jaipur, Jodhpur, and Udaipur with licensed English-speaking drivers.",
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical:
-          "https://autistaprivatoindia.it/india-intercity-car-transfer-private-driver.html",
+        canonical: `${BASE_URL}/india-intercity-car-transfer-private-driver`,
+      },
+      openGraph: {
+        title: seoTitle,
+        description: seoDesc,
+        url: `${BASE_URL}/india-intercity-car-transfer-private-driver`,
+        images: [{ url: "/images/fleet/innova-crysta.webp" }],
       },
     };
   }
 
   // Utility Defaults
   if (clean === "about-us") {
+    const seoTitle = "About Autista Privato India | Private Chauffeur";
+    const seoDesc =
+      "Meet Private Driver India, your licensed chauffeured car rental and Rajasthan tour specialist with 12+ years experience & 24/7 concierge help.";
     return {
-      title: "About Us | Private Driver India",
-      description:
-        "Learn about Private Driver India, your premier chauffeured car rental and tailor-made tour specialist in North India. 24/7 dedicated assistance.",
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: "https://autistaprivatoindia.it/about-us.html",
+        canonical: `${BASE_URL}/about-us`,
+      },
+      openGraph: {
+        title: seoTitle,
+        description: seoDesc,
+        url: `${BASE_URL}/about-us`,
       },
     };
   }
 
   if (clean === "contact") {
+    const seoTitle = "Contact Private Driver India | Free Custom Quote";
+    const seoDesc =
+      "Request a custom all-inclusive quote for your Rajasthan or Golden Triangle journey in India with a private chauffeur via WhatsApp or email.";
     return {
-      title: "Contact Us for Free Instant Quote | Private Driver India",
-      description:
-        "Request a custom all-inclusive quote for your journey across India with a private chauffeur via WhatsApp or email.",
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: "https://autistaprivatoindia.it/contact.html",
+        canonical: `${BASE_URL}/contact`,
+      },
+      openGraph: {
+        title: seoTitle,
+        description: seoDesc,
+        url: `${BASE_URL}/contact`,
       },
     };
   }
 
   if (clean === "cancellation-policy") {
+    const seoTitle = "Booking Terms & Cancellation Policy | Driver India";
+    const seoDesc =
+      "Review transparent booking guarantees, advance deposit rules, and flexible date-change and cancellation policies for private tours in India.";
     return {
-      title: "Terms & Cancellation Policy | Private Driver India",
-      description:
-        "Transparent booking conditions, cancellation terms, and refund policies for private chauffeur tours in India.",
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: "https://autistaprivatoindia.it/cancellation-policy.html",
+        canonical: `${BASE_URL}/cancellation-policy`,
+      },
+      openGraph: {
+        title: seoTitle,
+        description: seoDesc,
+        url: `${BASE_URL}/cancellation-policy`,
       },
     };
   }
 
   // Regional tour metadata
   if (REGIONAL_TOURS_DATA[clean]) {
+    const r = REGIONAL_TOURS_DATA[clean];
+    const seoTitle = formatSeoTitle(r.title);
+    const seoDesc = formatSeoDescription(
+      r.overview,
+      `Private AC car with English-speaking chauffeur covering ${r.route}`
+    );
+    const canonicalUrl = `${BASE_URL}/${clean}`;
     return {
-      title: `${REGIONAL_TOURS_DATA[clean].title} with Private Driver`,
-      description: REGIONAL_TOURS_DATA[clean].overview,
+      title: { absolute: seoTitle },
+      description: seoDesc,
       alternates: {
-        canonical: `https://autistaprivatoindia.it/${clean}.html`,
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title: seoTitle,
+        description: seoDesc,
+        url: canonicalUrl,
+        images: [{ url: "/images/tour/jaipur.webp" }],
       },
     };
   }
 
   return {
-    title: "Private Driver India",
+    title: { absolute: "Private Driver India" },
   };
 }
 

@@ -58,14 +58,19 @@ const beachTour: Tour = {
 };
 
 export const metadata: Metadata = {
-  title: `${beachTour.title} (${beachTour.duration}) | Private Driver India`,
-  description: beachTour.subtitle,
+  title: {
+    absolute: "Rajasthan Palaces & Goa Beach Tour (14 Days) | India",
+  },
+  description:
+    "14-day private chauffeur journey across Delhi, Taj Mahal, Jaipur, Jodhpur & Udaipur paired with sun-kissed tropical beach leisure in coastal Goa.",
   alternates: {
-    canonical: "https://autistaprivatoindia.it/rajasthan-culture-&-heritage-with-beach-tour-package.html",
+    canonical: "https://www.autistaprivatoindia.it/rajasthan-culture-&-heritage-with-beach-tour-package",
   },
   openGraph: {
-    title: beachTour.title,
-    description: beachTour.subtitle,
+    title: "Rajasthan Culture, Palaces & Goa Beach Tour (14 Days)",
+    description:
+      "14-day private chauffeur journey across North India paired with tropical beach leisure in coastal Goa.",
+    url: "https://www.autistaprivatoindia.it/rajasthan-culture-&-heritage-with-beach-tour-package",
     images: [{ url: beachTour.image }],
   },
 };

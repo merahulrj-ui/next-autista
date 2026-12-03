@@ -33,7 +33,7 @@ export default function DestinationDetailView({ destination }: DestinationDetail
     name: destination.name,
     alternateName: `${destination.name}, Rajasthan`,
     description: destination.description,
-    image: `https://autistaprivatoindia.it${destination.image}`,
+    image: `https://www.autistaprivatoindia.it${destination.image}`,
     touristType: ["Cultural Explorer", "Heritage Enthusiast"],
     includesAttraction: destination.topAttractions.map((a) => ({
       "@type": "TouristAttraction",

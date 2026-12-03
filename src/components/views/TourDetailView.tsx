@@ -37,7 +37,7 @@ export default function TourDetailView({ tour }: TourDetailViewProps) {
     "@type": ["TouristTrip", "Product"],
     name: tour.title,
     description: tour.overview,
-    image: `https://autistaprivatoindia.it${tour.image}`,
+    image: `https://www.autistaprivatoindia.it${tour.image}`,
     touristType: ["Family", "Couple", "Solo Traveler", "Cultural Explorer"],
     itinerary: {
       "@type": "ItemList",
@@ -58,7 +58,7 @@ export default function TourDetailView({ tour }: TourDetailViewProps) {
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
       validFrom: "2026-01-01",
-      url: `https://autistaprivatoindia.it/${tour.legacyUrl}`,
+      url: `https://www.autistaprivatoindia.it/${tour.slug}`,
       priceValidUntil: "2027-12-31",
     },
     aggregateRating: {

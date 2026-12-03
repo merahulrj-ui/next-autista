@@ -26,6 +26,19 @@ export default function IntercityHubView() {
     name: "Private Intercity Car Transfers with Chauffeur in India",
     description:
       "Point-to-point private transfers between Delhi, Agra, Jaipur, Jodhpur, and Udaipur in modern air-conditioned cars with licensed chauffeurs.",
+    image: "https://www.autistaprivatoindia.it/images/fleet/innova-crysta.webp",
+    url: "https://www.autistaprivatoindia.it/india-intercity-car-transfer-private-driver",
+    brand: {
+      "@type": "Brand",
+      name: "Autista Privato India",
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.96",
+      reviewCount: "348",
+      bestRating: "5",
+      worstRating: "1",
+    },
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",

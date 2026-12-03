@@ -6,14 +6,19 @@ import TourDetailView from "@/components/views/TourDetailView";
 const tour = TOURS.find((t) => t.slug === "forts-&-palaces-tour-package")!;
 
 export const metadata: Metadata = {
-  title: `${tour.title} (${tour.duration}) | Private Driver India`,
-  description: tour.subtitle,
+  title: {
+    absolute: "Forts & Palaces of Rajasthan Tour (10 Days) | India",
+  },
+  description:
+    "10-day private chauffeur road tour visiting Delhi, Taj Mahal, Jaipur, Chittorgarh Fort, Udaipur lakes, and Jodhpur heritage palaces in full comfort.",
   alternates: {
-    canonical: "https://autistaprivatoindia.it/forts-&-palaces-tour-package.html",
+    canonical: "https://www.autistaprivatoindia.it/forts-&-palaces-tour-package",
   },
   openGraph: {
-    title: tour.title,
-    description: tour.subtitle,
+    title: "Forts & Palaces of Rajasthan Tour (10 Days)",
+    description:
+      "10-day private chauffeur road tour visiting Delhi, Taj Mahal, Jaipur, Chittorgarh Fort, Udaipur lakes, and Jodhpur heritage palaces.",
+    url: "https://www.autistaprivatoindia.it/forts-&-palaces-tour-package",
     images: [{ url: tour.image }],
   },
 };

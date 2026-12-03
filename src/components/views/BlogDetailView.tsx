@@ -42,7 +42,7 @@ export default function BlogDetailView({ post }: BlogDetailViewProps) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.metaDesc,
-    image: `https://autistaprivatoindia.it${post.image}`,
+    image: `https://www.autistaprivatoindia.it${post.image}`,
     datePublished: post.datePublished,
     dateModified: post.datePublished,
     author: {
@@ -54,12 +54,12 @@ export default function BlogDetailView({ post }: BlogDetailViewProps) {
       name: "Private Driver India",
       logo: {
         "@type": "ImageObject",
-        url: "https://autistaprivatoindia.it/images/tour/jaipur.jpg",
+        url: "https://www.autistaprivatoindia.it/images/tour/jaipur.webp",
       },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://autistaprivatoindia.it/${post.legacyUrl}`,
+      "@id": `https://www.autistaprivatoindia.it/${post.slug}`,
     },
   };
 

@@ -329,6 +329,39 @@ export default function Footer() {
               </Link>
             ))}
           </div>
+
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mt-5 mb-2.5">
+            Regional City Connections &amp; Travel Guides:
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-slate-400">
+            <Link href="/rajasthan-culture-&-heritage-with-beach-tour-package" className="hover:text-amber-400 transition-colors">
+              Rajasthan Palaces &amp; Goa Beach Tour
+            </Link>
+            <Link href="/royal-glories-tour-package" className="hover:text-amber-400 transition-colors">
+              Royal Glories of Rajasthan Tour
+            </Link>
+            <Link href="/pushkar-with-desert-circuit-tour-package" className="hover:text-amber-400 transition-colors">
+              Pushkar with Desert Circuit Tour
+            </Link>
+            <Link href="/mumbai-delhi-agra-Jaipur-tour-package" className="hover:text-amber-400 transition-colors">
+              Mumbai to Golden Triangle Tour
+            </Link>
+            <Link href="/pune-delhi-agra-jaipur-tour-package" className="hover:text-amber-400 transition-colors">
+              Pune to Golden Triangle Tour
+            </Link>
+            <Link href="/nashik-delhi-agra-jaipur-tour-package" className="hover:text-amber-400 transition-colors">
+              Nashik to Golden Triangle Tour
+            </Link>
+            <Link href="/surat-delhi-agra-jaipur-tour-package" className="hover:text-amber-400 transition-colors">
+              Surat to Golden Triangle Tour
+            </Link>
+            <Link href="/hotels-in-pushkar" className="hover:text-amber-400 transition-colors">
+              Best Luxury Hotels in Pushkar Guide
+            </Link>
+            <Link href="/industrial-development-of-rajasthan" className="hover:text-amber-400 transition-colors">
+              Rajasthan Industrial &amp; Craft Trade Guide
+            </Link>
+          </div>
         </div>
 
         {/* Bottom Copyright & Prominent Agency Credits Bar */}

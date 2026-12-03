@@ -39,7 +39,17 @@ export function AboutUsView() {
       name: "Autista Privato India (Private Driver India)",
       telephone: "+919990648881",
       email: "autistaprivatoindia@gmail.com",
-      url: "https://autistaprivatoindia.it/about-us",
+      url: "https://www.autistaprivatoindia.it/about-us",
+      image: "https://www.autistaprivatoindia.it/images/brand-logo.jpg",
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "C 8/82, 3rd Floor, East Of Kailash, Sriniwaspuri",
+        addressLocality: "New Delhi",
+        addressRegion: "Delhi",
+        postalCode: "110065",
+        addressCountry: "IN",
+      },
       founder: {
         "@type": "Person",
         name: "Rahul Kumar",
@@ -63,7 +73,7 @@ export function AboutUsView() {
         "Golden Triangle Tours with Private Driver",
         "Luxury Car Rental with Driver in India",
       ],
-      publishingPrinciples: "https://autistaprivatoindia.it/cancellation-policy",
+      publishingPrinciples: "https://www.autistaprivatoindia.it/cancellation-policy",
       sameAs: [
         "https://www.tripadvisor.com/Attraction_Review-g304551-d28509247-Reviews-Golden_Triangle_Tour_With_Ranthambore_Autista_Privato_India-New_Delhi_National_C.html",
         "https://www.facebook.com/profile.php?id=61562343674477",
@@ -589,7 +599,7 @@ export function PolicyView() {
     "@type": "WebPage",
     name: "Cancellation Policy & Terms - Private Driver India",
     description: "Booking conditions, transparent guarantees, and flexible cancellation policy.",
-    url: "https://autistaprivatoindia.it/cancellation-policy.html",
+    url: "https://www.autistaprivatoindia.it/cancellation-policy",
   };
 
   return (
@@ -645,14 +655,23 @@ export function GenericRegionalTourView({
 
   const tourSchema = {
     "@context": "https://schema.org",
-    "@type": ["TouristTrip", "Product"],
+    "@type": "TouristTrip",
     name: title,
     description: overview,
-    offers: {
-      "@type": "Offer",
-      description: "Tailor-made private chauffeur itinerary with dedicated English-speaking driver. Inquire directly for a custom all-inclusive quote.",
-      availability: "https://schema.org/InStock",
-      url: `https://autistaprivatoindia.it/${slug}`,
+    image: "https://www.autistaprivatoindia.it/images/tour/jaipur.webp",
+    url: `https://www.autistaprivatoindia.it/${slug}`,
+    touristType: ["Family", "Couple", "Solo Traveler", "Cultural Explorer"],
+    provider: {
+      "@type": "TravelAgency",
+      name: "Autista Privato India",
+      url: "https://www.autistaprivatoindia.it/",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "C 8/82, 3rd Floor, East Of Kailash, Sriniwaspuri",
+        addressLocality: "New Delhi",
+        postalCode: "110065",
+        addressCountry: "IN",
+      },
     },
   };
 

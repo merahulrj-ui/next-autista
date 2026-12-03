@@ -6,11 +6,13 @@ import { TOURS } from "@/data/tours";
 import TourCard from "@/components/TourCard";
 
 export const metadata: Metadata = {
-  title: "All India Private Chauffeur Tour Packages | Golden Triangle & Rajasthan",
+  title: {
+    absolute: "All India Private Chauffeur Tour Packages | 30 Tours",
+  },
   description:
-    "Explore our 30 exclusive private road tour itineraries across Rajasthan, the Golden Triangle, Varanasi, and the Thar Desert. All-inclusive luxury vehicle and dedicated licensed chauffeur service.",
+    "Explore 30 private road tour itineraries across Rajasthan, Golden Triangle, Varanasi & the Thar Desert with luxury AC vehicles and licensed chauffeurs.",
   alternates: {
-    canonical: "https://autistaprivatoindia.it/tour-packages.html",
+    canonical: "https://www.autistaprivatoindia.it/tour-packages",
   },
 };
 
@@ -22,13 +24,13 @@ export default function TourPackagesPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Complete Private Chauffeur Tour Itineraries Across India",
-    description: "23 bespoke road tour itineraries across Rajasthan, the Golden Triangle, Varanasi, and the Great Thar Desert.",
+    description: "30 bespoke road tour itineraries across Rajasthan, the Golden Triangle, Varanasi, and the Great Thar Desert.",
     numberOfItems: TOURS.length,
     itemListElement: TOURS.map((t, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: t.title,
-      url: `https://autistaprivatoindia.it/${t.legacyUrl}`,
+      url: `https://www.autistaprivatoindia.it/${t.slug}`,
     })),
   };
 

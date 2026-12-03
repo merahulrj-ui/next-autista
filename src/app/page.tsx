@@ -27,11 +27,13 @@ import InquiryForm from "@/components/InquiryForm";
 import TripAdvisorReviews from "@/components/TripAdvisorReviews";
 
 export const metadata: Metadata = {
-  title: "Private Driver India | Luxury Car Rental with Chauffeur in Rajasthan",
+  title: {
+    absolute: "Private Driver India | Rajasthan & Golden Triangle",
+  },
   description:
-    "Premier private car rental with licensed chauffeur in India for international travelers. Tailor-made tours in Rajasthan, Golden Triangle & Varanasi with transparent all-inclusive rates and 24/7 support.",
+    "Hire a licensed English-speaking private driver in India for Rajasthan, Golden Triangle & Varanasi tours with luxury AC cars and 24/7 WhatsApp support.",
   alternates: {
-    canonical: "https://autistaprivatoindia.it/",
+    canonical: "https://www.autistaprivatoindia.it/",
   },
 };
 
@@ -45,9 +47,9 @@ export default function HomePage() {
     "@type": "TravelAgency",
     name: "Private Driver India",
     alternateName: "Private Chauffeur Service India",
-    url: "https://autistaprivatoindia.it",
-    logo: "https://autistaprivatoindia.it/images/tour/jaipur.webp",
-    image: "https://autistaprivatoindia.it/images/tour/jaipur.webp",
+    url: "https://www.autistaprivatoindia.it/",
+    logo: "https://www.autistaprivatoindia.it/images/tour/jaipur.webp",
+    image: "https://www.autistaprivatoindia.it/images/tour/jaipur.webp",
     description:
       "Professional chauffeured car rental service and bespoke private tours across Rajasthan and the Golden Triangle for international travelers.",
     telephone: "+919990648881",

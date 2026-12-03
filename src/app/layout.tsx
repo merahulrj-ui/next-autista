@@ -5,13 +5,13 @@ import Footer from "@/components/Footer";
 import WhatsAppFloating from "@/components/WhatsAppFloating";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://autistaprivatoindia.it"),
+  metadataBase: new URL("https://www.autistaprivatoindia.it"),
   title: {
-    default: "Private Driver India | Hire Car with Chauffeur for Rajasthan & Golden Triangle Tours",
-    template: "%s | Autista Privato India",
+    default: "Private Driver India | Rajasthan & Golden Triangle",
+    template: "%s",
   },
   description:
-    "Hire a licensed English-speaking private driver in India. Certified chauffeured car rental for Rajasthan, Golden Triangle, Agra, Varanasi, and Himalayas with 100% transparent pricing & 24/7 WhatsApp concierge.",
+    "Hire a licensed English-speaking private driver in India for Rajasthan, Golden Triangle & Varanasi road tours with luxury AC vehicles & 24/7 support.",
   keywords: [
     "private driver india",
     "hire driver in india",
@@ -40,11 +40,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://autistaprivatoindia.it",
+    url: "https://www.autistaprivatoindia.it/",
     siteName: "Autista Privato India",
-    title: "Private Driver India | Hire Car with Chauffeur for Rajasthan & Golden Triangle Tours",
+    title: "Private Driver India | Rajasthan & Golden Triangle",
     description:
-      "Explore North India in complete comfort with a private air-conditioned vehicle and vetted English-speaking chauffeur. Custom tours in Rajasthan and the Golden Triangle.",
+      "Explore North India in comfort with a private air-conditioned vehicle and licensed English-speaking chauffeur for Rajasthan and Golden Triangle tours.",
     images: [
       {
         url: "/images/brand-logo.jpg",
@@ -72,9 +72,9 @@ const agencySchema = {
   "@type": "TravelAgency",
   name: "Autista Privato India",
   alternateName: "Private Driver India",
-  url: "https://autistaprivatoindia.it",
-  logo: "https://autistaprivatoindia.it/images/brand-logo.jpg",
-  image: "https://autistaprivatoindia.it/images/brand-logo.jpg",
+  url: "https://www.autistaprivatoindia.it/",
+  logo: "https://www.autistaprivatoindia.it/images/brand-logo.jpg",
+  image: "https://www.autistaprivatoindia.it/images/brand-logo.jpg",
   description:
     "Premier private chauffeur and car rental service in India for international travelers. Certified English-speaking drivers for Rajasthan, Golden Triangle, Agra, Varanasi, and North India tours.",
   telephone: "+919990648881",
