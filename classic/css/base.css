@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i|Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i|Ubuntu:300,300i,400,400i,500,500i,700,700i');/* Google Fonts */
+@import url("bootstrap.min.css"); /* Main Bootstrap */
+@import url("jquery-ui.min.css"); /* jquery ui css */
+@import url("../font-awesome/css/font-awesome.min.css"); /* font awesome */
+@import url("flaticon.css"); /* flat icon */
+@import url("fractionslider.css"); /* fraction slider */
+@import url("magnific-popup.css"); /* magnific popup */
+@import url("../owl-carousel/owl.carousel.css"); /* Owl carousel */
+@import url("../owl-carousel/owl.theme.css"); /* Owl Default Theme */
+@import url("../owl-carousel/owl.transitions.css"); /* Owl Transitions */
+@import url("ion.rangeSlider.css"); /* ion rangeSlider */
+@import url("ion.rangeSlider.skinFlat.css"); /* ion rangeSlider skinFlat */
+@import url("style.css"); /* Style css  */
+
+/* Brand Theme Overrides - Imperial Sapphire & Sunset Terracotta */
+:root {
+  --primary: #0a4d8c;
+  --primary-hover: #073866;
+  --primary-dark: #052647;
+  --primary-light: #e8f1fa;
+  --secondary: #e05638;
+  --secondary-hover: #c94427;
+  --accent: #0284c7;
+}
+.navbar-brand { color: #0a4d8c !important; }
+.thm-btn { background-color: #0a4d8c !important; color: #ffffff !important; }
+.thm-btn:hover { background-color: #073866 !important; }
+.btn-primary { background-color: #0a4d8c !important; border-color: #0a4d8c !important; color: #ffffff !important; }
+.btn-secondary { background-color: #e05638 !important; border-color: #e05638 !important; color: #ffffff !important; }															
