@@ -1222,7 +1222,7 @@ p:last-child {
 .site-footer {
   background-color: var(--dark);
   color: #a8a8a8;
-  padding: 60px 0 30px;
+  padding: 60px 0 96px;
   font-size: 14.5px;
 }
 
@@ -1695,4 +1695,17 @@ textarea.form-control {
     padding: 14px;
     border-radius: 50%;
   }
+}
+
+.footer-credit {
+  text-align: center;
+}
+.footer-credit a {
+  color: #f59e0b;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.footer-credit a:hover {
+  color: #fbbf24;
+  text-decoration: underline;
 }
